@@ -24,6 +24,7 @@ public class Config {
     public static boolean showAchievementsInventoryButton = true;
     public static boolean renderSkeletonChargingBow = true;
     public static int animalTemptDelay = 30;
+    public static boolean enableForgivingVoid = false;
     public static boolean enableSwordParry = true;
     public static int swordParryWindow = 3;
     public static boolean disableVillages = false;
@@ -38,6 +39,11 @@ public class Config {
     public static boolean autumnForest = false;
     public static int autumnForestBiomeID = 40;
     public static int autumnForestBiomeWeight = 7;
+    public static int caveGenChance1 = 15;
+    public static int caveGenChance2 = 7;
+    public static boolean mobSpawnerHasLimitedSpawns = false;
+    public static int mobSpawnerMaxSpawns = 12;
+    public static int mobSpawnerActivatingRange = 16;
 
     public static boolean slowerCropGrowth = false;
     public static boolean enableStaminaSystem = false;
@@ -119,6 +125,12 @@ public class Config {
             Configuration.CATEGORY_GENERAL,
             true,
             "Enables the sword parry mechanic (blocking right when a projectile hits you)");
+
+        enableForgivingVoid = configuration.getBoolean(
+            "enableForgivingVoid",
+            Configuration.CATEGORY_GENERAL,
+            false,
+            "Teleports to the world's height when falling into the void.\n" + "You will still take fall damage");
 
         swordParryWindow = configuration.getInt(
             "swordParryWindow",
@@ -203,6 +215,42 @@ public class Config {
         autumnForestBiomeWeight = configuration
             .getInt("autumnForestBiomeWeight", Configuration.CATEGORY_GENERAL, 7, 0, Integer.MAX_VALUE, "");
 
+        caveGenChance1 = configuration.getInt(
+            "caveGenChance1",
+            Configuration.CATEGORY_GENERAL,
+            15,
+            0,
+            Integer.MAX_VALUE,
+            "Not sure what this does exactly, seems like the higher this is the more caves generate in a chunk.\nVanilla is 15 and before 1.7.2 it was 40");
+        caveGenChance2 = configuration.getInt(
+            "caveGenChance2",
+            Configuration.CATEGORY_GENERAL,
+            7,
+            0,
+            Integer.MAX_VALUE,
+            "Seems to be a 1 in X chance of the caves rolled with caveGenChance1 generating in a given chunk.\nVanilla is 7 and before 1.7.2 it was 15");
+
+        mobSpawnerHasLimitedSpawns = configuration.getBoolean(
+            "mobSpawnerHasLimitedSpawns",
+            Configuration.CATEGORY_GENERAL,
+            false,
+            "Makes mob spawners delete themselves after a certain amount of mobs are spawned.");
+        mobSpawnerMaxSpawns = configuration.getInt(
+            "mobSpawnerMaxSpawns",
+            Configuration.CATEGORY_GENERAL,
+            12,
+            0,
+            Short.MAX_VALUE,
+            "Requires mobSpawnerHasLimitedSpawns or betterBattleTowerSpawner\n"
+                + "The maximum amount of mobs a mob spawner can spawn before it gets deleted");
+        mobSpawnerActivatingRange = configuration.getInt(
+            "mobSpawnerActivatingRange",
+            Configuration.CATEGORY_GENERAL,
+            16,
+            0,
+            Short.MAX_VALUE,
+            "How close the player needs to be to the spawner for it to activate.\n" + "Vanilla is 16 blocks");
+
         enableStaminaSystem = configuration
             .getBoolean("enableStaminaSystem", "hunger", false, "Enables the new stamina system");
 
@@ -276,7 +324,8 @@ public class Config {
             "betterBattleTowerSpawner",
             "battletowers",
             true,
-            "Makes the Battle Towers mod use a custom mob spawner that destroys itself after a certain amount of spawns, and that has a lower spawn range");
+            "Same as mobSpawnerHasLimitedSpawns but for Battle Towers only.\n"
+                + "Use mobSpawnerMaxSpawns to configure the max amount of spawns");
 
         removeNetherBattleTower = configuration.getBoolean(
             "removeNetherBattleTower",

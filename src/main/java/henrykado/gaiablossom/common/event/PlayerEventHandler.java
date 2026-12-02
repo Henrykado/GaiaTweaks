@@ -56,6 +56,14 @@ public class PlayerEventHandler {
                     player.moveEntity(0, (float) Math.abs(player.rotationPitch / 90.0) * 0.14, 0);
                 }
             }
+
+            if (Config.enableForgivingVoid && player.posY <= -60 && player.dimension != -1) {
+                player.mountEntity(null);
+                player.setPositionAndUpdate(
+                    player.posX,
+                    player.worldObj.getActualHeight() + (player.dimension == 1 ? 50 : 300),
+                    player.posZ);
+            }
         }
     }
 }

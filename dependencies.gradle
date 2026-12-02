@@ -50,7 +50,7 @@ dependencies {
 
     compileOnly rfg.deobf("curse.maven:hammerz-238928:2280216")
     compileOnly rfg.deobf("curse.maven:primitive-mobs-282415:2649079")
-    compileOnly rfg.deobf("curse.maven:atomicstrykers-battle-towers-227877:2231443")
+    implementation rfg.deobf("curse.maven:atomicstrykers-battle-towers-227877:2231443")
     compileOnly rfg.deobf("curse.maven:dimensional-doors-legacy-404239:4967772")
     runtimeOnlyNonPublishable rfg.deobf("curse.maven:forbidden-magic-224237:2303822")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:twilightforest:2.7.23:dev")

@@ -11,37 +11,43 @@ import henrykado.gaiablossom.common.block.ModBlock;
 
 public class TileEntityMobSpawnerTower extends TileEntity {
 
-    private final MobSpawnerTowerLogic mobSpawnerTowerLogic = new MobSpawnerTowerLogic() {
+    private final MobSpawnerBaseLogic mobSpawnerTowerLogic;
 
-        public void func_98267_a(int p_98267_1_) {
-            worldObj.addBlockEvent(xCoord, yCoord, zCoord, ModBlock.blockTowerSpawner, p_98267_1_, 0);
-        }
+    public TileEntityMobSpawnerTower() {
+        mobSpawnerTowerLogic = new MobSpawnerBaseLogic() {
 
-        public World getSpawnerWorld() {
-            return worldObj;
-        }
-
-        public int getSpawnerX() {
-            return xCoord;
-        }
-
-        public int getSpawnerY() {
-            return yCoord;
-        }
-
-        public int getSpawnerZ() {
-            return zCoord;
-        }
-
-        public void setRandomEntity(MobSpawnerBaseLogic.WeightedRandomMinecart p_98277_1_) {
-            super.setRandomEntity(p_98277_1_);
-
-            if (this.getSpawnerWorld() != null) {
-                this.getSpawnerWorld()
-                    .markBlockForUpdate(xCoord, yCoord, zCoord);
+            public void func_98267_a(int p_98267_1_) {
+                worldObj.addBlockEvent(xCoord, yCoord, zCoord, ModBlock.blockTowerSpawner, p_98267_1_, 0);
             }
-        }
-    };
+
+            public World getSpawnerWorld() {
+                return worldObj;
+            }
+
+            public int getSpawnerX() {
+                return xCoord;
+            }
+
+            public int getSpawnerY() {
+                return yCoord;
+            }
+
+            public int getSpawnerZ() {
+                return zCoord;
+            }
+
+            public void setRandomEntity(MobSpawnerBaseLogic.WeightedRandomMinecart p_98277_1_) {
+                super.setRandomEntity(p_98277_1_);
+
+                if (this.getSpawnerWorld() != null) {
+                    this.getSpawnerWorld()
+                        .markBlockForUpdate(xCoord, yCoord, zCoord);
+                }
+            }
+        };
+
+        mobSpawnerTowerLogic.setDelayToMin(-1);
+    }
 
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);
@@ -72,11 +78,10 @@ public class TileEntityMobSpawnerTower extends TileEntity {
      * Called when a client event is received with the event number and argument, see World.sendClientEvent
      */
     public boolean receiveClientEvent(int id, int type) {
-        return this.mobSpawnerTowerLogic.setDelayToMin(id) || this.mobSpawnerTowerLogic.updateSpawnedCount(id)
-            || super.receiveClientEvent(id, type);
+        return this.mobSpawnerTowerLogic.setDelayToMin(id) || super.receiveClientEvent(id, type);
     }
 
-    public MobSpawnerTowerLogic getMobSpawnerLogic() {
+    public MobSpawnerBaseLogic getMobSpawnerLogic() {
         return this.mobSpawnerTowerLogic;
     }
 }

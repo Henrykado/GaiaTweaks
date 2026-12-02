@@ -22,7 +22,8 @@ public class ModBlock extends Block {
             blockTaintLog = new BlockTaintLog("log_taintwood");
         }
 
-        if (Config.betterBattleTowerSpawner && Loader.isModLoaded("BattleTowers")) {
+        if (Config.betterBattleTowerSpawner && !Config.mobSpawnerHasLimitedSpawns
+            && Loader.isModLoaded("BattleTowers")) {
             blockTowerSpawner = new BlockMobSpawnerTower("towerMobSpawner", "mob_spawner");
             GameRegistry.registerTileEntity(TileEntityMobSpawnerTower.class, "gaiablossom:towerMobSpawner");
         }

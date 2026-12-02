@@ -3,11 +3,12 @@ package henrykado.gaiablossom.client.render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.tileentity.MobSpawnerBaseLogic;
 import net.minecraft.tileentity.TileEntity;
 
 import org.lwjgl.opengl.GL11;
 
-import henrykado.gaiablossom.common.block.tileentity.MobSpawnerTowerLogic;
 import henrykado.gaiablossom.common.block.tileentity.TileEntityMobSpawnerTower;
 
 public class TileEntityMobSpawnerTowerRenderer extends TileEntitySpecialRenderer {
@@ -19,10 +20,10 @@ public class TileEntityMobSpawnerTowerRenderer extends TileEntitySpecialRenderer
         GL11.glPopMatrix();
     }
 
-    public static void func_147517_a(MobSpawnerTowerLogic spawnerLogic, double x, double y, double z, float f) {
+    public static void func_147517_a(MobSpawnerBaseLogic spawnerLogic, double x, double y, double z, float f) {
         Entity entity = spawnerLogic.func_98281_h();
 
-        if (entity != null) {
+        if (entity != null && !(entity instanceof EntityPig)) {
             entity.setWorld(spawnerLogic.getSpawnerWorld());
             float f1 = 0.4375F;
             GL11.glTranslatef(0.0F, 0.4F, 0.0F);

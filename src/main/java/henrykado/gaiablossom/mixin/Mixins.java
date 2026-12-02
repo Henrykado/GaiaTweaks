@@ -34,6 +34,9 @@ public enum Mixins {
     CHANGE_MIN_SPRINT_HUNGER(Phase.EARLY, Side.CLIENT, "client.MixinEntityPlayerSP"),
     ITEMFRAME_BACKPORT(Phase.EARLY, Side.BOTH, () -> Config.itemFrame45Degrees, "itemframe.MixinEntityItemFrame"),
     ITEMFRAME_BACKPORT2(Phase.EARLY, Side.CLIENT, () -> Config.itemFrame45Degrees, "itemframe.MixinRenderItemFrame"),
+    CONFIGURABLE_CAVEGEN(Phase.EARLY, Side.BOTH, "MixinMapGenCaves"),
+    LIMITEDMOBSPAWNER(Phase.EARLY, Side.BOTH,
+        () -> Config.mobSpawnerHasLimitedSpawns || Config.betterBattleTowerSpawner, "MixinMobSpawnerLogic"),
 
     BOTANIA_ITEMFRAME_BACKPORT3(Phase.LATE, Side.BOTH, TargetedMod.BOTANIA, () -> Config.itemFrame45Degrees,
         "botania.MixinCorporeaFunnel"),

@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import henrykado.gaiablossom.Config;
 
 public abstract class MobSpawnerTowerLogic {
 
@@ -36,7 +37,7 @@ public abstract class MobSpawnerTowerLogic {
     private Entity field_98291_j;
     private int maxNearbyEntities = 6;
     /** The distance from which a player activates the spawner. */
-    private int activatingRangeFromPlayer = 8;
+    private int activatingRangeFromPlayer = Config.mobSpawnerActivatingRange;
     /** The range coefficient for spawning entities around. */
     private int spawnRange = 4;
 
@@ -72,7 +73,7 @@ public abstract class MobSpawnerTowerLogic {
                 (double) this.getSpawnerX() + 0.5D,
                 (double) this.getSpawnerY() + 0.5D,
                 (double) this.getSpawnerZ() + 0.5D,
-                (double) this.activatingRangeFromPlayer)
+                (double) activatingRangeFromPlayer)
             != null;
     }
 
@@ -154,7 +155,7 @@ public abstract class MobSpawnerTowerLogic {
                         }
 
                         spawnedCount++;
-                        if (spawnedCount >= 12) {
+                        if (spawnedCount >= Config.mobSpawnerMaxSpawns) {
                             World world = getSpawnerWorld();
                             world.setBlock(getSpawnerX(), getSpawnerY(), getSpawnerZ(), Blocks.air);
                         }
